@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOX Gaming Servers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(90deg, #ff6b00, #ff8c00);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+        .header h1 {
+            font-size: 3.5em;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .header h1 span { color: #1a1a2e; }
+
+        /* Основной контейнер */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 25px;
+        }
+
+        /* Верхняя навигация */
+        .top-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #2a2a4a;
+            border: 2px solid #ff6b00;
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover { background: #ff6b00; transform: translateY(-4px); }
+        .nav-btn.active { background: #ff6b00; box-shadow: 0 0 20px rgba(255,107,0,0.6); }
+
+        /* Боковая панель Donate */
+        .sidebar {
+            width: 320px;
+            background: rgba(30, 30, 50, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #ff6b00;
+            box-shadow: 0 0 20px rgba(255,107,0,0.3);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ff6b00;
+            font-size: 2em;
+        }
+        .donate-tier {
+            background: linear-gradient(145deg, #2a2a4a, #1f1f3a);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 5px solid #ff6b00;
+            transition: all 0.3s;
+        }
+        .donate-tier:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(255,107,0,0.4);
+        }
+        .tier-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ff8c00;
+        }
+        .tier-price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #00ff88;
+            text-align: right;
+        }
+        .buy-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            background: #ff6b00;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .buy-btn:hover {
+            background: #ff8c00;
+            transform: scale(1.05);
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+        }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+        .server-list { display: flex; flex-direction: column; gap: 15px; }
+        .server-card {
+            background: linear-gradient(145deg, #2a2a4a, #1a1a3a);
+            border-left: 4px solid #ff6b00;
+            padding: 22px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .server-card:hover { transform: translateX(10px); }
+        .connect-btn {
+            background: #ff6b00;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .connect-btn:hover { background: #ff8c00; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🦊 <span>FOX</span> Gaming Community</h1>
+    </div>
+
+    <div class="top-nav">
+        <button class="nav-btn active" onclick="showPage('public')">Public</button>
+        <button class="nav-btn" onclick="showPage('awp')">AWP</button>
+        <button class="nav-btn" onclick="showPage('dm')">DM</button>
+        <button class="nav-btn" onclick="showPage('fun')">Fun</button>
+    </div>
+
+    <div class="container">
+        <!-- Боковая панель Donate -->
+        <div class="sidebar">
+            <h2>💎 Donate</h2>
+            
+            <div class="donate-tier">
+                <div class="tier-name">Plus</div>
+                <div class="tier-price">100 ₽</div>
+                <button class="buy-btn">Купить</button>
+            </div>
+
+            <div class="donate-tier">
+                <div class="tier-name">Spector</div>
+                <div class="tier-price">200 ₽</div>
+                <button class="buy-btn">Купить</button>
+            </div>
+
+            <div class="donate-tier">
+                <div class="tier-name">Master</div>
+                <div class="tier-price">350 ₽</div>
+                <button class="buy-btn">Купить</button>
+            </div>
+
+            <div class="donate-tier">
+                <div class="tier-name" style="color:#ffd700;">Lord</div>
+                <div class="tier-price" style="color:#ffd700;">1000 ₽</div>
+                <button class="buy-btn" style="background:#b8860b;">Купить</button>
+            </div>
+
+            <p style="text-align:center; margin-top:20px; font-size:0.9em; color:#aaa;">
+                Все привилегии выдаются навсегда<br>
+                Оплата через: ЮMoney, QIWI, Crypto
+            </p>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+
+            <!-- PUBLIC -->
+            <div id="public" class="page active">
+                <h2 style="text-align:center; color:#ff6b00; margin-bottom:30px;">🎮 Public Серверы</h2>
+                <div class="server-list">
+                    <div class="server-card">
+                        <div><h3>FOX | Public #1 - Dust2 Only</h3><p>IP: connect fox-public1.ru</p></div>
+                        <div style="text-align:right;"><span style="color:#00ff88;">● ONLINE</span><br>24/32<br><button class="connect-btn">Подключиться</button></div>
+                    </div>
+                    <div class="server-card">
+                        <div><h3>FOX | Public #2 - Mirage</h3><p>IP: connect fox-public2.ru</p></div>
+                        <div style="text-align:right;"><span style="color:#00ff88;">● ONLINE</span><br>18/32<br><button class="connect-btn">Подключиться</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AWP, DM, FUN — можешь добавить свои серверы -->
+            <div id="awp" class="page">
+                <h2 style="text-align:center; color:#ff6b00; margin-bottom:30px;">🎯 AWP Серверы</h2>
+                <div class="server-list">
+                    <div class="server-card">
+                        <div><h3>FOX | AWP Only</h3><p>IP: connect fox-awp.ru</p></div>
+                        <div style="text-align:right;"><span style="color:#00ff88;">● ONLINE</span><br>14/20<br><button class="connect-btn">Подключиться</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dm" class="page">
+                <h2 style="text-align:center; color:#ff6b00; margin-bottom:30px;">⚔️ Deathmatch</h2>
+                <div class="server-list">
+                    <div class="server-card">
+                        <div><h3>FOX | DM FFA</h3><p>IP: connect fox-dm.ru</p></div>
+                        <div style="text-align:right;"><span style="color:#00ff88;">● ONLINE</span><br>20/24<br><button class="connect-btn">Подключиться</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="fun" class="page">
+                <h2 style="text-align:center; color:#ff6b00; margin-bottom:30px;">🎉 Fun Серверы</h2>
+                <div class="server-list">
+                    <div class="server-card">
+                        <div><h3>FOX | Surf + Bhop</h3><p>IP: connect fox-fun.ru</p></div>
+                        <div style="text-align:right;"><span style="color:#00ff88;">● ONLINE</span><br>12/32<br><button class="connect-btn">Подключиться</button></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
